@@ -107,6 +107,31 @@ Pamiętaj, by w kolejnych miejscach **usunąć** komórki, które zostały „za
 </table>`,
       },
     },
+    {
+      title: 'Grupowanie kolumn: <colgroup> i <col>',
+      body: `Tabela budowana jest wierszami, więc trudno ostylować **całą kolumnę**. Pomaga w tym [[<colgroup>]] – zaraz po [[<caption>]], a przed [[<thead>]]:
+
+- każdy [[<col>]] odpowiada jednej kolumnie; [[span="2"]] obejmuje kilka kolumn naraz
+- na [[<col>]] działają tylko niektóre style: [[background]], [[width]], [[border]] (przy [[border-collapse: collapse]]) i [[visibility: collapse]]
+- kolor tekstu czy wyrównanie ustawisz w komórkach, np. [[td:nth-child(3)]]`,
+      example: {
+        lang: 'html',
+        code: `<table>
+  <caption>Wyniki ligi</caption>
+  <colgroup>
+    <col>
+    <col span="2" style="background: #f1f5f9">
+    <col style="background: #fef9c3">
+  </colgroup>
+  <thead>
+    <tr><th scope="col">Drużyna</th><th scope="col">Wygrane</th><th scope="col">Porażki</th><th scope="col">Punkty</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Orły</th><td>8</td><td>2</td><td>24</td></tr>
+  </tbody>
+</table>`,
+      },
+    },
   ],
 
   cheatsheet: [
@@ -301,6 +326,36 @@ Starszy zapis [[<input type="submit" value="Wyślij">]] działa tak samo, ale [[
 
 Gdy dane są błędne, przeglądarka pokaże dymek z komunikatem i nie wyśle formularza. Uwaga: walidacja w HTML to wygoda dla użytkownika, ale **serwer i tak musi sprawdzić dane** – złośliwą osobę łatwo ją obejść.`,
       example: { lang: 'html', code: `<input type="text" name="login" required minlength="3">\n<input type="number" name="wiek" min="13" max="120">\n<input type="password" name="haslo" required minlength="8">` },
+    },
+    {
+      title: 'GET czy POST?',
+      body: `Wybór metody wpływa na to, **gdzie** trafią dane:
+
+- [[method="get"]] – dane są dopisywane do adresu: [[/szukaj?fraza=buty&kolor=czarny]]. Taki adres można zapisać w zakładkach i komuś wysłać. Używaj do **wyszukiwania i filtrowania** – gdy formularz niczego nie zmienia na serwerze
+- [[method="post"]] – dane są wysyłane w **treści żądania**, niewidoczne w adresie. Używaj, gdy formularz **coś zapisuje lub zmienia** (rejestracja, zamówienie, wiadomość) oraz zawsze dla **haseł** i danych osobowych
+
+POST nie szyfruje danych – za bezpieczeństwo odpowiada **HTTPS**. Przy wysyłaniu plików ([[type="file"]]) dodaj [[enctype="multipart/form-data"]].`,
+      example: { lang: 'html', code: `<form action="/szukaj" method="get">\n  <input type="search" name="fraza" aria-label="Szukaj">\n  <button>Szukaj</button>\n</form>\n\n<form action="/rejestracja" method="post">...</form>` },
+    },
+    {
+      title: 'Inne przydatne atrybuty i <datalist>',
+      body: `- [[autocomplete]] – podpowiada przeglądarce, co wpisać: [[autocomplete="email"]], [["name"]], [["tel"]], [["postal-code"]], a dla nowego hasła [["new-password"]]
+- [[readonly]] – pola nie da się zmienić, ale **zostanie wysłane**; [[disabled]] – pole wyszarzone i **nie zostanie wysłane**
+- [[autofocus]] – kursor w polu od razu po wejściu na stronę (używaj oszczędnie)
+- [[multiple]] – kilka adresów e-mail lub plików naraz
+- [[inputmode="numeric"]] – na telefonie klawiatura z cyframi, np. dla kodu PIN
+
+[[<datalist>]] dodaje do zwykłego pola **listę podpowiedzi**, ale pozwala też wpisać własną wartość. Łączysz go z polem atrybutem [[list]] = [[id]] listy.`,
+      example: {
+        lang: 'html',
+        code: `<label for="kraj">Kraj</label>
+<input id="kraj" name="kraj" list="kraje" autocomplete="country-name">
+<datalist id="kraje">
+  <option value="Polska">
+  <option value="Niemcy">
+  <option value="Czechy">
+</datalist>`,
+      },
     },
   ],
 

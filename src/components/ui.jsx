@@ -1,4 +1,11 @@
 import {
+  Accessibility,
+  Blocks,
+  ClipboardList,
+  FolderTree,
+  Globe,
+  Image,
+  Layers,
   Box,
   Boxes,
   CaseSensitive,
@@ -26,6 +33,13 @@ import {
 } from 'lucide-react';
 
 export const ICONS = {
+  Accessibility,
+  Blocks,
+  ClipboardList,
+  FolderTree,
+  Globe,
+  Image,
+  Layers,
   Box,
   Boxes,
   CaseSensitive,

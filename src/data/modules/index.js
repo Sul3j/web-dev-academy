@@ -5,18 +5,22 @@ import { wprowadzenie, selektory, kolory, typografia } from './css1';
 import { tla, pudelkowy, pozycjonowanie } from './css2';
 import { flexbox, grid, responsywnosc } from './css3';
 import { animacje, pseudo, zaawansowane } from './css4';
+import { wstep, narzedzia, grafika, dostepnosc } from './html4';
+import { kaskada, formularzeCss, nowoczesny } from './css5';
 import { portfolio } from './projekt';
 
 // Ścieżki nauki (grupy modułów)
 export const tracks = [
-  { id: 'html', title: 'Ścieżka HTML', short: 'HTML', description: 'Struktura i treść strony – od szkieletu dokumentu po formularze i multimedia.', icon: 'FileCode2' },
+  { id: 'html', title: 'Ścieżka HTML', short: 'HTML', description: 'Struktura i treść strony – od działania internetu, przez formularze i grafikę, po dostępność i SEO.', icon: 'FileCode2' },
   { id: 'css', title: 'Ścieżka CSS', short: 'CSS', description: 'Wygląd i układ – od selektorów, przez Flexbox i Grid, po animacje i zaawansowane techniki.', icon: 'Paintbrush' },
   { id: 'projekt', title: 'Projekt finałowy', short: 'Projekt', description: 'Połącz całą wiedzę i zbuduj własną, responsywną stronę-portfolio.', icon: 'Rocket' },
 ];
 
 const ordered = [
   // HTML
+  wstep,
   szkielet,
+  narzedzia,
   head,
   body,
   atrybuty,
@@ -25,10 +29,13 @@ const ordered = [
   tabele,
   formularze,
   multimedia,
+  grafika,
   blokowe,
+  dostepnosc,
   // CSS
   wprowadzenie,
   selektory,
+  kaskada,
   kolory,
   typografia,
   tla,
@@ -39,7 +46,9 @@ const ordered = [
   responsywnosc,
   animacje,
   pseudo,
+  formularzeCss,
   zaawansowane,
+  nowoczesny,
   // Projekt
   portfolio,
 ];

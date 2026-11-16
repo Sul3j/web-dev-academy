@@ -579,6 +579,33 @@ Uwaga: usuwając podkreślenie linków, zadbaj o to, by nadal było widać, że 
 - **hierarchia** – nagłówki wyraźnie większe i grubsze niż tekst
 - nie pisz długich tekstów WIELKIMI LITERAMI ani kursywą`,
     },
+    {
+      title: 'Gdy tekst się nie mieści',
+      body: `Długie słowa, adresy i tytuły potrafią „rozsadzić” wąską kolumnę. Masz kilka narzędzi:
+
+- [[overflow-wrap: anywhere]] – łamie bardzo długie słowa (np. adres URL), gdy nie mieszczą się w linii
+- [[hyphens: auto]] – dzielenie wyrazów z myślnikiem; działa, gdy dokument ma ustawiony język ([[lang="pl"]])
+- **wielokropek w jednej linii** – trzy właściwości razem: [[white-space: nowrap]], [[overflow: hidden]] i [[text-overflow: ellipsis]]
+- **kilka linii i wielokropek** – [[line-clamp: 3]] (w starszych przeglądarkach: [[display: -webkit-box]], [[-webkit-line-clamp: 3]], [[-webkit-box-orient: vertical]], [[overflow: hidden]])
+- [[text-wrap: balance]] – równoważy długość linii w nagłówkach, [[text-wrap: pretty]] unika pojedynczych słów w ostatniej linii akapitu`,
+      example: {
+        lang: 'css',
+        code: `.tytul-karty {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;   /* Bardzo długi tytuł produ… */
+}
+
+.opis {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+h1 { text-wrap: balance; }`,
+      },
+    },
   ],
 
   cheatsheet: [

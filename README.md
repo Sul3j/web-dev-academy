@@ -1,6 +1,6 @@
 # Web Dev Academy
 
-Interaktywna platforma (SPA) do nauki HTML i CSS od zera. Kurs ma **24 moduły** w dwóch ścieżkach (HTML i CSS) oraz projekt finałowy: łącznie **131 działów teorii i 89 zadań** sprawdzanych automatycznie. Na końcu uczeń ma własną, responsywną stronę-portfolio.
+Interaktywna platforma (SPA) do nauki HTML i CSS od zera. Kurs ma **31 modułów** w dwóch ścieżkach (HTML i CSS) oraz projekt finałowy: łącznie **188 działów teorii i 115 zadań** sprawdzanych automatycznie. Aplikacja ma jasny, ciemny i systemowy motyw. Na końcu uczeń ma własną, responsywną stronę-portfolio.
 
 **Technologie:** React 18, Vite 5, Tailwind CSS 3, CodeMirror 6 (motyw VS Code Dark), ikony Lucide.
 
@@ -33,34 +33,41 @@ Zawartość `dist/` można wgrać na dowolny hosting statyczny (Netlify, GitHub 
 ## Program kursu
 
 **Ścieżka HTML**
-1. Szkielet dokumentu HTML
-2. Sekcja head
-3. Sekcja body
-4. Znaczniki i ich atrybuty
-5. Tekst i odsyłacze
-6. Listy
-7. Tabele
-8. Formularze
-9. Multimedia
-10. Elementy blokowe i liniowe
+1. Jak działa strona internetowa
+2. Szkielet dokumentu HTML
+3. Edytor, pliki, ścieżki i DevTools
+4. Sekcja head
+5. Sekcja body
+6. Znaczniki i ich atrybuty
+7. Tekst i odsyłacze
+8. Listy
+9. Tabele
+10. Formularze
+11. Multimedia
+12. Grafika: formaty, responsywność i SVG
+13. Elementy blokowe i liniowe
+14. Dostępność, SEO i walidacja
 
 **Ścieżka CSS**
-11. Wprowadzenie do CSS
-12. Selektory
-13. Kolory i jednostki
-14. Tekst i typografia
-15. Tła i obramowanie
-16. Model pudełkowy (Box Model)
-17. Pozycjonowanie elementów
-18. Flexbox
-19. CSS Grid
-20. Responsywność i media queries
-21. Animacje i przejścia
-22. Pseudoklasy i pseudoelementy
-23. Zaawansowane techniki
+15. Wprowadzenie do CSS
+16. Selektory
+17. Kaskada, specyficzność i dziedziczenie
+18. Kolory i jednostki
+19. Tekst i typografia
+20. Tła i obramowanie
+21. Model pudełkowy (Box Model)
+22. Pozycjonowanie elementów
+23. Flexbox
+24. CSS Grid
+25. Responsywność i media queries
+26. Animacje i przejścia
+27. Pseudoklasy i pseudoelementy
+28. Stylowanie formularzy i tabel
+29. Zaawansowane techniki
+30. Nowoczesny CSS i organizacja kodu
 
 **Projekt finałowy**
-24. Portfolio w 5 etapach (każdy etap startuje z kodu poprzedniego)
+31. Portfolio w 5 etapach (każdy etap startuje z kodu poprzedniego)
 
 ## Funkcje
 
@@ -75,8 +82,8 @@ Zawartość `dist/` można wgrać na dowolny hosting statyczny (Netlify, GitHub 
 ```
 src/
 ├── data/modules/
-│   ├── html1.js … html3.js   # moduły ścieżki HTML
-│   ├── css1.js … css4.js     # moduły ścieżki CSS
+│   ├── html1.js … html4.js   # moduły ścieżki HTML
+│   ├── css1.js … css5.js     # moduły ścieżki CSS
 │   ├── projekt.js            # projekt finałowy
 │   ├── helpers.js            # wspólne funkcje testów
 │   └── index.js              # kolejność modułów, ścieżki, kolory
