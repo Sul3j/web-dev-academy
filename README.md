@@ -35,17 +35,17 @@ Zawartość `dist/` można wgrać na dowolny hosting statyczny (Netlify, GitHub 
 **Ścieżka HTML**
 1. Jak działa strona internetowa
 2. Szkielet dokumentu HTML
-3. Edytor, pliki, ścieżki i DevTools
+3. Znaczniki i ich atrybuty
 4. Sekcja head
-5. Sekcja body
-6. Znaczniki i ich atrybuty
-7. Tekst i odsyłacze
-8. Listy
+5. Edytor, pliki, ścieżki i DevTools
+6. Tekst i odsyłacze
+7. Listy
+8. Grafika: formaty, responsywność i SVG
 9. Tabele
-10. Formularze
-11. Multimedia
-12. Grafika: formaty, responsywność i SVG
-13. Elementy blokowe i liniowe
+10. Elementy blokowe i liniowe
+11. Sekcja body
+12. Formularze
+13. Multimedia
 14. Dostępność, SEO i walidacja
 
 **Ścieżka CSS**
@@ -54,20 +54,23 @@ Zawartość `dist/` można wgrać na dowolny hosting statyczny (Netlify, GitHub 
 17. Kaskada, specyficzność i dziedziczenie
 18. Kolory i jednostki
 19. Tekst i typografia
-20. Tła i obramowanie
-21. Model pudełkowy (Box Model)
+20. Model pudełkowy (Box Model)
+21. Tła i obramowanie
 22. Pozycjonowanie elementów
-23. Flexbox
-24. CSS Grid
-25. Responsywność i media queries
-26. Animacje i przejścia
-27. Pseudoklasy i pseudoelementy
-28. Stylowanie formularzy i tabel
-29. Zaawansowane techniki
+23. Pseudoklasy i pseudoelementy
+24. Flexbox
+25. CSS Grid
+26. Responsywność i media queries
+27. Animacje i przejścia
+28. Zaawansowane techniki
+29. Stylowanie formularzy i tabel
 30. Nowoczesny CSS i organizacja kodu
 
 **Projekt finałowy**
 31. Portfolio w 5 etapach (każdy etap startuje z kodu poprzedniego)
+
+Kolejność modułów (`src/data/modules/index.js`) odpowiada kolejności lekcji kursów HTML i CSS na szybkie-kursiki.pl.
+Link do modułu: `#/modul/<id>` (np. `#/modul/c-flexbox`); używają go lekcje na szybkie-kursiki.pl.
 
 ## Funkcje
 

@@ -16,21 +16,22 @@ export const tracks = [
   { id: 'projekt', title: 'Projekt finałowy', short: 'Projekt', description: 'Połącz całą wiedzę i zbuduj własną, responsywną stronę-portfolio.', icon: 'Rocket' },
 ];
 
+// Kolejność modułów zgodna z kursami HTML i CSS na szybkie-kursiki.pl (id modułów się nie zmieniają, postępy zostają).
 const ordered = [
   // HTML
   wstep,
   szkielet,
-  narzedzia,
-  head,
-  body,
   atrybuty,
+  head,
+  narzedzia,
   tekst,
   listy,
+  grafika,
   tabele,
+  blokowe,
+  body,
   formularze,
   multimedia,
-  grafika,
-  blokowe,
   dostepnosc,
   // CSS
   wprowadzenie,
@@ -38,16 +39,16 @@ const ordered = [
   kaskada,
   kolory,
   typografia,
-  tla,
   pudelkowy,
+  tla,
   pozycjonowanie,
+  pseudo,
   flexbox,
   grid,
   responsywnosc,
   animacje,
-  pseudo,
-  formularzeCss,
   zaawansowane,
+  formularzeCss,
   nowoczesny,
   // Projekt
   portfolio,
