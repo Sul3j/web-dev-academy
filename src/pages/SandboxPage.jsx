@@ -44,7 +44,7 @@ const TEMPLATE = {
 };
 
 export default function SandboxPage() {
-  const { state, saveCode, clearCode } = useProgress();
+  const { state, draftRef, saveCode, clearCode } = useProgress();
   const [code, setCode] = useState(() => state.code[SANDBOX_ID] || TEMPLATE);
   const [tab, setTab] = useState('html');
 
@@ -52,6 +52,13 @@ export default function SandboxPage() {
     const t = setTimeout(() => saveCode(SANDBOX_ID, code), 400);
     return () => clearTimeout(t);
   }, [code, saveCode]);
+
+  useEffect(() => {
+    draftRef.current = code.html !== TEMPLATE.html || code.css !== TEMPLATE.css ? { id: SANDBOX_ID, code } : null;
+    return () => {
+      draftRef.current = null;
+    };
+  }, [code, draftRef]);
 
   const reset = () => {
     if (!window.confirm('Przywrócić przykładowy kod piaskownicy?')) return;

@@ -1,13 +1,13 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { modules } from '../data/modules';
-
-const STORAGE_KEY = 'wda-progress-v2';
+import { account, STORAGE_KEY, useAccount } from '../konto/index.js';
 
 const emptyState = () => ({ completed: {}, code: {}, hintsUsed: {}, lastExercise: null, startedAt: Date.now() });
 
-function load() {
+// Stan zalogowanego ucznia ma klucz z loginem (scope), gość ma klucz taki jak zawsze (scope = '')
+function load(scope) {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(scope + STORAGE_KEY);
     if (!raw) return emptyState();
     return { ...emptyState(), ...JSON.parse(raw) };
   } catch {
@@ -15,25 +15,64 @@ function load() {
   }
 }
 
+function save(scope, state) {
+  if (account.scope !== scope) return; // konto się zmieniło: nie zapisujemy pod kluczem poprzedniej osoby
+  try {
+    localStorage.setItem(scope + STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    /* brak dostępu do localStorage (np. tryb prywatny) – działamy w pamięci */
+  }
+}
+
+const withCode = (s, exId, code) => ({ ...s, code: { ...s.code, [exId]: code }, lastExercise: exId.startsWith('sandbox') ? s.lastExercise : exId });
+
+function initialState(scope) {
+  const state = load(scope);
+  // Kod, który uczeń pisał, zanim kliknął „Zaloguj się”
+  const carried = scope ? account.takeCarry() : null;
+  if (!carried?.code) return state;
+  const next = withCode(state, carried.id, carried.code);
+  save(scope, next);
+  return next;
+}
+
 const ProgressContext = createContext(null);
 
+// Zmiana konta montuje aplikację od nowa, więc w edytorze nie zostaje kod poprzedniej osoby
 export function ProgressProvider({ children }) {
-  const [state, setState] = useState(load);
+  const { login } = useAccount();
+  return <AccountProgress key={login ?? ''}>{children}</AccountProgress>;
+}
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      /* brak dostępu do localStorage (np. tryb prywatny) – działamy w pamięci */
-    }
-  }, [state]);
+function AccountProgress({ children }) {
+  const { login, tasks } = useAccount();
+  const [scope] = useState(() => account.scope);
+  const [stored, setState] = useState(() => initialState(scope));
+  const draftRef = useRef(null); // { id, code } z otwartego edytora
+
+  useEffect(() => save(scope, stored), [scope, stored]);
+
+  // Zalogowany uczeń widzi zadania ukończone na swoim koncie, gość te z przeglądarki
+  const state = useMemo(
+    () => (login ? { ...stored, completed: Object.fromEntries(Object.entries(tasks).filter(([, t]) => t.status === 'completed').map(([id]) => [id, true])) } : stored),
+    [login, tasks, stored],
+  );
+
+  /** Podejście (przycisk „Sprawdź”) albo pierwsze ukończenie. Sprawdzanie w trakcie pisania nie jest podejściem. */
+  const reportResult = useCallback((exId, results, fromButton) => {
+    const score = results.filter((r) => r.ok).length;
+    const passed = score === results.length;
+    if (!fromButton && !(passed && account.state.tasks[exId]?.status !== 'completed')) return;
+    account.report({ task: exId, status: passed ? 'completed' : 'attempted', score, maxScore: results.length });
+  }, []);
 
   const completeExercise = useCallback((exId) => {
+    if (account.state.login) return; // zapisuje reportResult
     setState((s) => (s.completed[exId] ? s : { ...s, completed: { ...s.completed, [exId]: Date.now() } }));
   }, []);
 
   const saveCode = useCallback((exId, code) => {
-    setState((s) => ({ ...s, code: { ...s.code, [exId]: code }, lastExercise: exId.startsWith('sandbox') ? s.lastExercise : exId }));
+    setState((s) => withCode(s, exId, code));
   }, []);
 
   const clearCode = useCallback((exId) => {
@@ -96,6 +135,8 @@ export function ProgressProvider({ children }) {
     nextExercise,
     isDone: (exId) => !!state.completed[exId],
     completeExercise,
+    reportResult,
+    draftRef,
     saveCode,
     clearCode,
     markHint,

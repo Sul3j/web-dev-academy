@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, CheckCircle2, Clock, Code2, Download, FlaskConical, ListChecks, Play, Trophy } from 'lucide-react';
 import { modules, tracks, colorMap } from '../data/modules';
 import { useProgress } from '../context/ProgressContext';
+import { useAccount } from '../konto/index.js';
 import { ModuleIcon, ProgressBar, ProgressRing, plural } from '../components/ui';
 
 const TRACK_HEADER = {
@@ -74,6 +75,7 @@ function ModuleCard({ m, s }) {
 
 export default function Dashboard() {
   const { stats, nextExercise, state } = useProgress();
+  const { login } = useAccount();
   const started = stats.doneEx > 0 || Object.keys(state.code).some((k) => k !== 'sandbox');
   const allDone = stats.doneModules === stats.totalModules;
   const totalMinutes = modules.reduce((sum, m) => sum + parseInt(m.duration, 10), 0);
@@ -211,7 +213,9 @@ export default function Dashboard() {
           ))}
         </div>
         <p className="mt-5 rounded-xl bg-slate-50 dark:bg-slate-950 px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
-          Postęp i Twój kod zapisują się automatycznie w pamięci tej przeglądarki (LocalStorage). Na innym komputerze lub w trybie prywatnym zaczniesz od nowa.
+          {login
+            ? 'Ukończone zadania zapisują się na Twoim koncie i zobaczysz je na każdym komputerze. Kod zostaje tylko w tej przeglądarce i znika po wylogowaniu, więc ważny projekt pobierz na dysk.'
+            : 'Postęp i Twój kod zapisują się automatycznie w pamięci tej przeglądarki (LocalStorage). Na innym komputerze lub w trybie prywatnym zaczniesz od nowa.'}
         </p>
       </section>
     </div>

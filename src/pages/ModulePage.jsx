@@ -114,7 +114,7 @@ function getInitialCode(state, module, exercise, exIndex) {
 }
 
 function Workspace({ module, exercise, exIndex, leftTab, setLeftTab }) {
-  const { state, stats, isDone, completeExercise, saveCode, clearCode, markHint } = useProgress();
+  const { state, stats, isDone, completeExercise, reportResult, draftRef, saveCode, clearCode, markHint } = useProgress();
   const [code, setCode] = useState(() => getInitialCode(state, module, exercise, exIndex));
   const [tab, setTab] = useState(exercise.focus || 'html');
   const [results, setResults] = useState(null);
@@ -124,6 +124,14 @@ function Workspace({ module, exercise, exIndex, leftTab, setLeftTab }) {
   const [toast, setToast] = useState(null);
   const initialRef = useRef(code);
   const doneBefore = isDone(exercise.id);
+
+  // Kod z edytora do przeniesienia przez logowanie (kodu startowego nie ma po co przenosić)
+  useEffect(() => {
+    draftRef.current = code.html !== exercise.starter.html || code.css !== exercise.starter.css ? { id: exercise.id, code } : null;
+    return () => {
+      draftRef.current = null;
+    };
+  }, [code, exercise, draftRef]);
 
   // Autozapis kodu (z opóźnieniem, by nie pisać do localStorage przy każdym znaku)
   useEffect(() => {
@@ -142,6 +150,7 @@ function Workspace({ module, exercise, exIndex, leftTab, setLeftTab }) {
       const r = runChecks(exercise.checks, current.html, current.css);
       setResults(r);
       const passed = r.every((x) => x.ok);
+      reportResult(exercise.id, r, fromButton);
       if (passed && !isDone(exercise.id)) {
         const completesModule = module.exercises.every((e) => e.id === exercise.id || isDone(e.id));
         completeExercise(exercise.id);
@@ -150,7 +159,7 @@ function Workspace({ module, exercise, exIndex, leftTab, setLeftTab }) {
       if (fromButton) setLeftTab('zadanie');
       return passed;
     },
-    [exercise, module, isDone, completeExercise, setLeftTab],
+    [exercise, module, isDone, completeExercise, reportResult, setLeftTab],
   );
 
   // Po pierwszym sprawdzeniu – sprawdzaj na bieżąco podczas pisania

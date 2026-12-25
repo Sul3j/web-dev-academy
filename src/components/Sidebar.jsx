@@ -4,6 +4,8 @@ import { modules, tracks, colorMap } from '../data/modules';
 import { useProgress } from '../context/ProgressContext';
 import { ProgressBar, ModuleIcon } from './ui';
 import { ThemeSwitch } from './ThemeToggle';
+import AccountButton from './AccountButton';
+import { useAccount } from '../konto/index.js';
 
 function NavLink({ href, active, icon: Icon, children }) {
   return (
@@ -26,7 +28,8 @@ const TRACK_STYLE = {
 };
 
 export default function Sidebar({ route, open, onClose }) {
-  const { stats, resetAll } = useProgress();
+  const { stats, resetAll, draftRef } = useProgress();
+  const { login } = useAccount();
   const currentModule = route.page === 'modul' ? route.params[0] : null;
   const currentTrack = modules.find((m) => m.id === currentModule)?.track;
 
@@ -47,7 +50,10 @@ export default function Sidebar({ route, open, onClose }) {
   }, [currentModule]);
 
   const handleReset = () => {
-    if (window.confirm('Czy na pewno usunąć cały postęp i zapisany kod? Tej operacji nie można cofnąć.')) resetAll();
+    const question = login
+      ? 'Usunąć kod zapisany w tej przeglądarce? Ukończone zadania zostaną na Twoim koncie.'
+      : 'Czy na pewno usunąć cały postęp i zapisany kod? Tej operacji nie można cofnąć.';
+    if (window.confirm(question)) resetAll();
   };
 
   return (
@@ -71,6 +77,9 @@ export default function Sidebar({ route, open, onClose }) {
           <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 lg:hidden" aria-label="Zamknij menu">
             <X size={18} />
           </button>
+        </div>
+        <div className="-mt-1 px-4 pb-3">
+          <AccountButton getWork={() => draftRef.current} />
         </div>
 
         <nav className="scrollbar-thin flex-1 space-y-5 overflow-y-auto px-3 pb-4">
@@ -159,7 +168,7 @@ export default function Sidebar({ route, open, onClose }) {
             </p>
           </div>
           <button type="button" onClick={handleReset} className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg py-1.5 text-[11px] text-slate-400 transition hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600">
-            <RotateCcw size={12} /> Resetuj postęp
+            <RotateCcw size={12} /> {login ? 'Usuń zapisany kod' : 'Resetuj postęp'}
           </button>
         </div>
       </aside>
